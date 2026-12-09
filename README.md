@@ -43,6 +43,45 @@ Signing (Virtual Bytes)* with the fingerprint above.
   <img alt="Airlock Depot dashboard: depot health, storage, last sync, consumers, alerts and depot verification" src="docs/dashboard-light.png">
 </picture>
 
+## What's new in 2.1.5 — workload artifacts under control
+
+2.1.5 collects the 2.1.2–2.1.5 maintenance releases.
+
+- **Workload artifacts no longer fill the disk.** A subscription or sync with
+  *Workload artifacts* used to download every version of every component the
+  release offers (on VCF 9.1, all 117 Kubernetes releases and about 490 GB).
+  You now choose what to get (*Kubernetes*: releases, the VKS service and
+  standard packages, the default; Kubernetes releases only; Supervisor;
+  every Supervisor service; every VCF service; VCF CLI; DSM; or everything)
+  and how many versions to keep. Kubernetes releases keep the newest patch
+  of each of the newest minors (keep 3 on VCF 9.1.2: 1.37, 1.36 and 1.35),
+  so the depot covers one-minor-at-a-time cluster upgrades. The job lists
+  what it picked and its size before downloading, skips what is already in
+  the depot, and is refused up front if it would not fit.
+- **Clean up page.** Lists old versions of Kubernetes releases, the
+  Supervisor, services, CLI plugins and DSM, suggests everything beyond the
+  newest N, and deletes a version together with its OCI images. vCenter
+  content libraries subscribed to the depot see the change on their next
+  sync.
+- **Subscriptions can be edited and deleted** from Sync jobs.
+- **First boot refuses an IP address without a prefix.** `10.0.0.5` instead
+  of `10.0.0.5/24` used to give a reachable-looking but unreachable
+  appliance; the console now says what is wrong.
+- **New VCF Download Tool builds validate through the signed catalog**, so
+  VCF Download Tool 9.1.2 works without an appliance update.
+- **Smaller fixes.** A failed job no longer shows its files as still
+  downloading; *Run sync now* opens at once; the pick list keeps its scroll
+  position; the pre-flight re-run works from a root shell.
+- **Platform refresh.** Photon OS 5 at the 8 December 2026 patch level:
+  kernel 6.12.119, OpenSSL 3.5.10, OpenSSH 10.6p2, curl 8.23.0, nginx 1.30.7,
+  PostgreSQL 16.16, ClamAV 1.4.7. The image's SBOM scans with **no known
+  vulnerabilities**.
+
+**Upgrading a deployed 2.0.1 to 2.1.4 appliance:** apply the 2.1.5 service
+patch. Downloaded content and settings are kept. Then, if a workload
+artifacts subscription has filled the disk, edit it to the scope you want and
+delete old versions in Clean up.
+
 ## What's new in 2.1.1 — security release
 
 - **Security fixes.** A November 2026 review of the API, the root-side
@@ -148,7 +187,7 @@ working.
 
 ## Also new since 2.0.0
 
-The 2.1.1 OVA is current (2.0.4 is withdrawn). Since 2.0.0 the appliance
+The 2.1.5 OVA is current (2.0.4 is withdrawn). Since 2.0.0 the appliance
 gained:
 
 - **In-place service patching.** Settings → Appliance updates takes a signed
@@ -179,8 +218,7 @@ gained:
   built with a current Go toolchain.
 
 Appliances deployed from an earlier OVA keep working; apply the service
-patch and the OS bundle to reach 2.1.1 in place, or redeploy from the 2.1.1
-OVA.
+patch to reach 2.1.5 in place, or redeploy from the 2.1.5 OVA.
 
 ## Deploying
 
